@@ -1,318 +1,566 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta name="google-site-verification" content="YKRi_N6de77BVzG5PokWZFITfqz7xINUjgIxU5gFMIU">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ساخت سایت امیر سام</title>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+*{box-sizing:border-box}
+:root{
+ --blue:#245ceb;
+ --navy:#12234a;
+ --muted:#62718b;
+ --border:#e3eaf5;
+ --light:#f4f7fc
 }
-
+html{scroll-behavior:smooth;scroll-padding-top:95px}
 body{
-    background:#101019;
-    color:white;
-    font-family:Tahoma,Arial;
-    line-height:1.8;
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:white;
+ color:var(--navy);
+ line-height:1.9
 }
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:90%;max-width:1180px;margin:auto}
 
 header{
-    background:#191925;
-    padding:18px;
-    text-align:center;
-    position:sticky;
-    top:0;
+ background:#ffffffef;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20
 }
-
-header h1{
-    color:#a78bfa;
-    font-size:25px;
-}
-
 nav{
-    margin-top:10px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ min-height:84px;gap:24px
 }
-
-nav a{
-    color:white;
-    margin:8px;
-    text-decoration:none;
-    font-size:14px;
+.logo{
+ display:flex;align-items:center;
+ gap:11px;font-size:17px;font-weight:bold
 }
+.logo-icon{
+ background:var(--blue);color:white;
+ display:grid;place-items:center;
+ width:44px;height:44px;border-radius:13px;
+ font:bold 22px monospace;direction:ltr
+}
+.links{display:flex;gap:28px;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--blue)}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:9px;padding:13px 22px;border-radius:9px;
+ background:var(--blue);color:white;
+ font-weight:bold;font-size:13px;
+ border:1px solid var(--blue);transition:.2s
+}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 10px 24px #245ceb30
+}
+.outline{background:white;color:var(--blue);border-color:#d6e0fa}
+.menu{display:none;background:transparent;border:0;font-size:26px}
 
 .hero{
-    text-align:center;
-    padding:75px 20px;
-    background:linear-gradient(135deg,#21153b,#101019);
+ padding:105px 0 90px;
+ background:radial-gradient(ellipse at 10% 40%,#dce8ff,transparent 55%),
+ linear-gradient(180deg,#f9fbff,#fff)
 }
-
-.hero h2{
-    font-size:32px;
-    color:#a78bfa;
+.hero-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:45px
 }
-
-.hero p{
-    margin:15px;
-    color:#ccc;
+.eyebrow{
+ display:flex;align-items:center;gap:8px;
+ color:var(--blue);font-size:13px;font-weight:bold
 }
-
-.button{
-    display:inline-block;
-    background:#8057e8;
-    color:white;
-    padding:10px 20px;
-    border-radius:10px;
-    text-decoration:none;
-    margin-top:10px;
+.dot{width:8px;height:8px;background:var(--blue);border-radius:50%}
+h1{
+ font-size:clamp(34px,4.7vw,62px);
+ line-height:1.5;margin:20px 0;letter-spacing:-2px
 }
+.blue{color:var(--blue)}
+.hero p{font-size:16px;line-height:2.2;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
 
-section{
-    padding:50px 20px;
-    max-width:1100px;
-    margin:auto;
+.visual{position:relative;padding:20px 8px 40px}
+.browser{
+ background:white;border:1px solid #dce5f9;
+ border-radius:18px;overflow:hidden;
+ box-shadow:0 36px 80px #173a8630;
+ transform:rotate(-3deg)
 }
-
-.title{
-    text-align:center;
-    font-size:28px;
-    margin-bottom:30px;
+.browser-top{background:#f6f8fc;display:flex;gap:6px;padding:13px;direction:ltr}
+.browser-top i{width:8px;height:8px;border-radius:50%;background:#c9d6ec}
+.address{background:white;border:1px solid #e8edf5;border-radius:5px;height:17px;width:62%}
+.mock-nav{display:flex;justify-content:space-between;padding:15px 20px;font-size:10px;color:var(--blue)}
+.mock-content{background:#eef4ff;display:flex;align-items:center;min-height:210px;padding:24px;gap:16px}
+.mock-title{font-size:26px;font-weight:bold;line-height:1.7}
+.line{height:6px;background:#ccd8ed;border-radius:5px;margin:12px 0;max-width:130px}
+.mock-button{width:75px;height:24px;background:var(--blue);border-radius:4px}
+.mock-art{flex:1;min-width:85px;height:160px;background:linear-gradient(145deg,#79a8ff,#245ceb);border-radius:18px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px}
+.mock-cards div{height:63px;background:#f3f6fc;border:1px solid #e4ecfc;border-radius:8px}
+.phone-mock{
+ position:absolute;left:-12px;bottom:0;
+ background:white;border:5px solid #182a50;
+ width:105px;height:195px;border-radius:19px;
+ padding:9px;transform:rotate(6deg)
 }
+.phone-notch{background:#182a50;width:40px;height:5px;border-radius:10px;margin:0 auto 13px}
+.phone-screen{font-size:10px;background:#e8efff;padding:9px;border-radius:7px}
+.phone-image{height:49px;background:linear-gradient(135deg,#a8c6ff,#245ceb);border-radius:5px;margin:8px 0}
+.phone-row{height:18px;background:#eef2fa;border-radius:4px;margin-top:5px}
 
-.services{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+.features{
+ display:flex;gap:25px;justify-content:center;flex-wrap:wrap;
+ padding:24px 0;border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+ font-size:13px;color:var(--muted)
 }
-
+.check{color:var(--blue);margin-left:6px;font-weight:bold}
+section{padding:75px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head .eyebrow{justify-content:center}
+h2{font-size:clamp(25px,3vw,37px);margin:10px 0;line-height:1.5}
+.section-head p{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
 .service{
-    background:#1b1b29;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
+ padding:27px;background:white;
+ border:1px solid var(--border);
+ border-radius:17px;transition:.25s
+}
+.service:hover{
+ transform:translateY(-5px);
+ border-color:#acc4ff;
+ box-shadow:0 15px 35px #18376e0d
+}
+.service-icon{
+ display:grid;place-items:center;
+ width:52px;height:52px;background:#eaf1ff;
+ color:var(--blue);border-radius:13px;font-size:24px
+}
+.service h3{margin:17px 0 6px;font-size:18px}
+.service p{font-size:13px;color:var(--muted);margin:0}
+.service a{display:inline-block;font-size:12px;color:var(--blue);font-weight:bold;margin-top:16px}
+
+.portfolio{background:var(--light)}
+.project{
+ border:1px solid var(--border);
+ border-radius:16px;overflow:hidden;background:white;
+ transition:.3s
+}
+.project:hover{
+ transform:translateY(-5px);
+ box-shadow:0 15px 35px #18376e18
+}
+.preview{height:215px;display:grid;place-items:center;padding:25px}
+.preview.store{background:#e8e7de}
+.preview.business{background:#dce7fb}
+.preview.personal{background:#e7e4f6}
+.preview.music{
+ background:linear-gradient(135deg,#261344,#6632a8)
+}
+.mini-site{
+ background:white;border-radius:9px;width:100%;height:100%;
+ padding:11px;overflow:hidden;
+ box-shadow:0 13px 35px #17295722
+}
+.mini-nav{font-size:8px;font-weight:bold;display:flex;justify-content:space-between}
+.mini-hero{
+ padding:14px 9px;margin:10px 0 8px;
+ border-radius:4px;font-size:14px;font-weight:bold;
+ min-height:75px;line-height:1.5
+}
+.store .mini-hero{background:#e7e4d7;color:#504734}
+.business .mini-hero{background:#173975;color:white}
+.personal .mini-hero{background:#b4a1db;color:#38245d}
+.mini-items{display:flex;gap:6px}
+.mini-items span{height:38px;flex:1;border-radius:4px;background:#edf0f6}
+
+.music .mini-site{background:#171023;color:white}
+.music .mini-nav{color:#d7b8ff}
+.music .mini-hero{
+ background:linear-gradient(135deg,#8245d5,#c04bd0);
+ color:white
+}
+.music .mini-items span{
+ display:grid;place-items:center;
+ background:#372451;color:white;font-size:20px
 }
 
-.service h3{
-    color:#a78bfa;
+.project-info{padding:19px}
+.project-info h3{font-size:16px;margin:0}
+.project-info p{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.small-label{font-size:11px;color:var(--blue);font-weight:bold}
+.project-link{
+ display:inline-block;
+ color:var(--blue);
+ font-size:13px;
+ font-weight:bold;
+ margin-top:5px
+}
+.project-link:hover{text-decoration:underline}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.step-number{
+ margin:0 auto 13px;border-radius:50%;
+ background:#edf3ff;color:var(--blue);
+ width:45px;height:45px;display:grid;place-items:center;font-weight:bold
+}
+.steps h3{font-size:17px;margin:5px}
+.steps p{font-size:13px;color:var(--muted);margin:5px}
+.contact-panel{
+ background:linear-gradient(120deg,#153fbd,#3474f5);
+ border-radius:24px;color:white;padding:48px;
+ display:flex;justify-content:space-between;align-items:center;gap:35px
+}
+.contact-panel h2{margin-top:0}
+.contact-panel p{color:#e1ebff;font-size:14px}
+.contact-button{background:white;color:#1746c9;border-color:white}
+.whatsapp{background:#159a62;border-color:#159a62;color:white}
+.phone{font-family:Arial;direction:ltr;font-size:25px;font-weight:bold;display:block;margin-bottom:10px}
+
+footer{padding:27px 0;border-top:1px solid var(--border)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+.floating{
+ position:fixed;bottom:20px;left:20px;z-index:15;
+ border-radius:50px;background:#159a62;color:white;
+ padding:11px 18px;font-size:12px;font-weight:bold;
+ box-shadow:0 8px 25px #196a3833
 }
 
-.service p{
-    color:#ccc;
-    font-size:14px;
+@media(max-width:850px){
+ .hero-grid{gap:20px}
+ nav>.btn{display:none}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:65px 0}
+ .contact-panel{padding:30px}
 }
-
-.portfolio{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:25px;
-}
-
-.card{
-    background:#1b1b29;
-    border:1px solid #343449;
-    border-radius:18px;
-    overflow:hidden;
-    text-align:center;
-}
-
-.card img{
-    width:100%;
-    height:230px;
-    object-fit:cover;
-    display:block;
-}
-
-.card-content{
-    padding:20px;
-}
-
-.card-content h3{
-    color:#c4b5fd;
-}
-
-.card-content p{
-    color:#ccc;
-    font-size:14px;
-    margin:10px 0;
-}
-
-.about{
-    text-align:center;
-    color:#ccc;
-}
-
-.contact{
-    text-align:center;
-    background:#211a35;
-    padding:35px;
-    border-radius:18px;
-}
-
-footer{
-    text-align:center;
-    padding:25px;
-    color:#999;
-    font-size:13px;
-}
-
-@media(max-width:700px){
-    .services{
-        grid-template-columns:1fr;
-    }
-
-    .portfolio{
-        grid-template-columns:1fr;
-    }
-
-    .hero h2{
-        font-size:25px;
-    }
+@media(max-width:600px){
+ .container{width:91%}
+ nav{min-height:69px}
+ .menu{display:block}
+ .links{
+  display:none;position:absolute;right:0;left:0;top:69px;
+  background:white;padding:17px 5%;flex-direction:column
+ }
+ .links.open{display:flex}
+ .hero-grid{grid-template-columns:1fr}
+ .hero{padding:47px 0 40px}
+ h1{font-size:38px}
+ .visual{margin:12px 8px 0}
+ .mock-content{min-height:170px}
+ .mock-art{height:120px}
+ .cards{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ section{padding:50px 0}
+ .contact-panel{display:block;text-align:center;padding:30px 19px}
+ .contact-panel .actions{justify-content:center}
+ .footer-row{justify-content:center;text-align:center}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <h1>ساخت سایت امیر سام</h1>
+<nav class="container">
+<a href="#home" class="logo">
+<span class="logo-icon">&lt;/&gt;</span>
+ساخت سایت امیر سام
+</a>
 
-    <nav>
-        <a href="#">خانه</a>
-        <a href="#services">خدمات</a>
-        <a href="#portfolio">نمونه‌کارها</a>
-        <a href="#about">درباره ما</a>
-        <a href="#contact">تماس</a>
-    </nav>
+<div class="links" id="navlinks">
+<a href="#home">صفحه اصلی</a>
+<a href="#services">خدمات</a>
+<a href="#portfolio">نمونه‌کارها</a>
+<a href="#contact">تماس با ما</a>
+</div>
+
+<a class="btn" href="#contact">سفارش طراحی سایت ←</a>
+<button class="menu" id="menu" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+</nav>
 </header>
 
-<div class="hero">
-    <h2>طراحی سایت حرفه‌ای با امیر سام</h2>
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow"><span class="dot"></span> طراحی و ساخت وب‌سایت</div>
+<h1>یک سایت حرفه‌ای،<br> برای یک <span class="blue">کسب‌وکار حرفه‌ای.</span></h1>
+<p>ایده‌های خود را به یک وب‌سایت زیبا، مدرن و سازگار با موبایل تبدیل کنید. با امیر سام، اولین قدم حضور آنلاین خود را بردارید.</p>
+<div class="actions">
+<a href="#contact" class="btn">درخواست طراحی سایت ←</a>
+<a href="#portfolio" class="btn outline">مشاهده نمونه‌کارها</a>
+</div>
+</div>
 
-    <p>
-        طراحی سایت مدرن، زیبا و مناسب موبایل
-    </p>
+<div class="visual" aria-hidden="true">
+<div class="browser">
+<div class="browser-top"><i></i><i></i><i></i><span class="address"></span></div>
+<div class="mock-nav"><b>امیر سام</b><span>خانه　 خدمات　 تماس</span></div>
+<div class="mock-content">
+<div>
+<div class="mock-title">دنیای دیجیتال<br>از اینجا شروع می‌شود.</div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="mock-button"></div>
+</div>
+<div class="mock-art"></div>
+</div>
+<div class="mock-cards"><div></div><div></div><div></div></div>
+</div>
+<div class="phone-mock">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+طراحی مدرن برای هر صفحه
+<div class="phone-image"></div>
+</div>
+<div class="phone-row"></div>
+<div class="phone-row"></div>
+</div>
+</div>
+</div>
+</section>
 
-    <a class="button" href="#portfolio">
-        مشاهده نمونه‌کارها
-    </a>
+<div class="features">
+<span><b class="check">✓</b> طراحی واکنش‌گرا</span>
+<span><b class="check">✓</b> ظاهر مدرن</span>
+<span><b class="check">✓</b> رابط کاربری ساده</span>
 </div>
 
 <section id="services">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">خدمات ما</div>
+<h2>چه سایتی نیاز دارید؟</h2>
+<p>طراحی متناسب با نیاز و هدف شما</p>
+</div>
 
-    <h2 class="title">خدمات ما</h2>
+<div class="cards">
+<article class="service">
+<div class="service-icon">▣</div>
+<h3>سایت شرکتی</h3>
+<p>معرفی شرکت، خدمات و راه‌های ارتباطی با مشتریان در یک وب‌سایت حرفه‌ای.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
 
-    <div class="services">
+<article class="service">
+<div class="service-icon">🛒</div>
+<h3>سایت فروشگاهی</h3>
+<p>طراحی صفحات محصولات و فروشگاه اینترنتی با ظاهری جذاب و منظم.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
 
-        <div class="service">
-            <h3>طراحی سایت شخصی</h3>
-            <p>ساخت سایت برای معرفی خود و نمونه‌کارها</p>
-        </div>
+<article class="service">
+<div class="service-icon">◎</div>
+<h3>سایت شخصی</h3>
+<p>معرفی مهارت‌ها، رزومه، نمونه‌کارها و برند شخصی شما در اینترنت.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
 
-        <div class="service">
-            <h3>طراحی سایت موسیقی</h3>
-            <p>طراحی سایت خواننده، شاعر و آهنگ‌ها</p>
-        </div>
+<article class="service">
+<div class="service-icon">▤</div>
+<h3>صفحه تبلیغاتی</h3>
+<p>صفحه اختصاصی برای معرفی محصول، خدمت یا کمپین تبلیغاتی شما.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
 
-        <div class="service">
-            <h3>طراحی سایت واکنش‌گرا</h3>
-            <p>مناسب موبایل و کامپیوتر</p>
-        </div>
+<article class="service">
+<div class="service-icon">◫</div>
+<h3>طراحی مخصوص موبایل</h3>
+<p>چیدمانی سازگار با گوشی، تبلت و کامپیوتر برای تجربه کاربری بهتر.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
 
-    </div>
-
+<article class="service">
+<div class="service-icon">↻</div>
+<h3>بازطراحی سایت</h3>
+<p>به‌روزرسانی ظاهر سایت و تبدیل آن به یک محیط مدرن‌تر و کاربردی‌تر.</p>
+<a href="#contact">درخواست طراحی ←</a>
+</article>
+</div>
+</div>
 </section>
 
-<section id="portfolio">
+<section class="portfolio" id="portfolio">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">نمونه‌کارها</div>
+<h2>ایده‌هایی برای سایت شما</h2>
+<p>نمونه‌های طراحی وب‌سایت</p>
+</div>
 
-    <h2 class="title">نمونه‌کارهای ما</h2>
+<div class="cards">
 
-    <div class="portfolio">
+<article class="project">
+<div class="preview store">
+<div class="mini-site">
+<div class="mini-nav">خانه مد <span>محصولات　 ☰</span></div>
+<div class="mini-hero">انتخابی متفاوت<br>برای سبک زندگی شما</div>
+<div class="mini-items"><span></span><span></span><span></span></div>
+</div>
+</div>
+<div class="project-info">
+<span class="small-label">طرح مفهومی</span>
+<h3>فروشگاه اینترنتی</h3>
+<p>طراحی فروشگاه محصولات و پوشاک</p>
+</div>
+</article>
 
-        <!-- نمونه کار اول -->
+<article class="project">
+<div class="preview business">
+<div class="mini-site">
+<div class="mini-nav">آینده نو <span>خدمات　 تماس</span></div>
+<div class="mini-hero">راهکارهای نوین<br>برای کسب‌وکار شما</div>
+<div class="mini-items"><span></span><span></span><span></span></div>
+</div>
+</div>
+<div class="project-info">
+<span class="small-label">طرح مفهومی</span>
+<h3>وب‌سایت شرکتی</h3>
+<p>معرفی مدرن برند و خدمات</p>
+</div>
+</article>
 
-        <div class="card">
+<article class="project">
+<div class="preview personal">
+<div class="mini-site">
+<div class="mini-nav">استودیو خلاق <span>درباره من　 ☰</span></div>
+<div class="mini-hero">خلاقیت، طراحی<br>و ایده‌های تازه.</div>
+<div class="mini-items"><span></span><span></span><span></span></div>
+</div>
+</div>
+<div class="project-info">
+<span class="small-label">طرح مفهومی</span>
+<h3>وب‌سایت شخصی</h3>
+<p>نمایش رزومه و نمونه‌کارهای خلاقانه</p>
+</div>
+</article>
 
-            <img src="milad.jpg"
-                 alt="سایت میلاد میرزایی">
+<!-- نمونه‌کار واقعی سایت موسیقی -->
 
-            <div class="card-content">
+<article class="project">
+<div class="preview music">
+<div class="mini-site">
+<div class="mini-nav">🎧 موسیقی میثم <span>خانه　 آهنگ‌ها</span></div>
+<div class="mini-hero">به دنیای موسیقی<br>خوش آمدید.</div>
+<div class="mini-items">
+<span>▶</span>
+<span>♫</span>
+<span>♪</span>
+</div>
+</div>
+</div>
 
-                <h3>سایت موسیقی میلاد میرزایی</h3>
+<div class="project-info">
+<span class="small-label">نمونه‌کار واقعی</span>
+<h3>سایت موسیقی میثم</h3>
+<p>طراحی سایت پخش آنلاین آهنگ با پلیر اختصاصی</p>
+<a class="project-link"
+href="https://samkhoshyari-blip.github.io/-meysam-music/"
+target="_blank"
+rel="noopener noreferrer">
+مشاهده سایت ←
+</a>
+</div>
+</article>
 
-                <p>
-                    سایت شاعر، خواننده و معرفی آهنگ‌ها
-                </p>
-
-                <a class="button"
-                   href="https://dswzfhj211-art.github.io/milad-mirzaei-music/"
-                   target="_blank"
-                   rel="noopener">
-                    مشاهده سایت
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- نمونه کار دوم -->
-
-        <div class="card">
-
-            <img src="meysam.jpg"
-                 alt="سایت موسیقی میثم">
-
-            <div class="card-content">
-
-                <h3>سایت موسیقی میثم</h3>
-
-                <p>
-                    سایت موسیقی با طراحی مدرن
-                </p>
-
-                <a class="button"
-                   href="https://samkhoshyari-blip.github.io/-meysam-music/"
-                   target="_blank"
-                   rel="noopener">
-                    مشاهده سایت
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
+</div>
+</div>
 </section>
 
-<section id="about">
+<section>
+<div class="container">
+<div class="section-head">
+<h2>مراحل سفارش سایت</h2>
+</div>
 
-    <h2 class="title">درباره ما</h2>
+<div class="steps">
+<div>
+<div class="step-number">۱</div>
+<h3>ارتباط و مشاوره</h3>
+<p>نوع سایت و امکانات موردنیاز خود را توضیح دهید.</p>
+</div>
 
-    <p class="about">
-        طراحی سایت‌های زیبا، ساده و حرفه‌ای
-        با امیر سام
-    </p>
+<div>
+<div class="step-number">۲</div>
+<h3>طراحی وب‌سایت</h3>
+<p>درباره ظاهر، امکانات و هزینه پروژه توافق می‌کنیم.</p>
+</div>
 
+<div>
+<div class="step-number">۳</div>
+<h3>بررسی و تحویل</h3>
+<p>پس از بررسی نهایی، فایل‌ها و سایت آماده تحویل خواهند بود.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section id="contact">
+<section id="contact" style="padding-top:10px">
+<div class="container">
+<div class="contact-panel">
+<div>
+<h2>برای ساخت سایت آماده‌اید؟</h2>
+<p>برای گفتگو درباره طراحی سایت و اطلاع از هزینه‌ها تماس بگیرید.</p>
+</div>
 
-    <div class="contact">
+<div>
+<a class="phone" href="tel:+989347689205">0934 768 9205</a>
+<div class="actions">
+<a href="tel:+989347689205" class="btn contact-button">☎ تماس تلفنی</a>
 
-        <h2>سفارش طراحی سایت</h2>
-
-        <p>برای سفارش سایت با ما در ارتباط باشید.</p>
-
-    </div>
-
+<a href="https://wa.me/989347689205?text=سلام،%20برای%20طراحی%20سایت%20پیام%20می‌دهم."
+target="_blank" rel="noopener noreferrer" class="btn whatsapp">
+پیام در واتساپ
+</a>
+</div>
+</div>
+</div>
+</div>
 </section>
+</main>
 
 <footer>
-    تمامی حقوق محفوظ است | ساخت سایت امیر سام
+<div class="container footer-row">
+<a href="#home" class="logo">
+<span class="logo-icon">&lt;/&gt;</span>
+ساخت سایت امیر سام
+</a>
+<p>تمام حقوق برای ساخت سایت امیر سام محفوظ است.</p>
+</div>
 </footer>
+
+<a class="floating"
+href="https://wa.me/989347689205"
+target="_blank"
+rel="noopener noreferrer">
+☏ واتساپ
+</a>
+
+<script>
+const menu=document.getElementById('menu');
+const links=document.getElementById('navlinks');
+
+menu.addEventListener('click',()=>{
+ const open=links.classList.toggle('open');
+ menu.setAttribute('aria-expanded',String(open));
+ menu.textContent=open?'✕':'☰';
+});
+
+links.querySelectorAll('a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  links.classList.remove('open');
+  menu.setAttribute('aria-expanded','false');
+  menu.textContent='☰';
+ });
+});
+</script>
 
 </body>
 </html>
